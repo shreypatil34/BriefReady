@@ -704,7 +704,7 @@ class AIService:
             "Accept": "application/json",
         }
 
-        payload = {
+        payload: Dict[str, Any] = {
             "model": cfg["model"],
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
@@ -714,6 +714,9 @@ class AIService:
             "max_tokens": 2000,
             "response_format": {"type": "json_object"},
         }
+        if "nemotron" in cfg["model"].lower():
+            # Disable multi-minute reasoning trace for fast, deterministic JSON output
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
 
         last_error: Optional[Exception] = None
         retries = max(1, self.max_retries)

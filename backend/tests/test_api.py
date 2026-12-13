@@ -1,10 +1,16 @@
 """FastAPI endpoint integration tests for BriefReady."""
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _force_sample_mode_for_unit_api_tests(monkeypatch):
+    monkeypatch.setenv("NVIDIA_DEMO_MODE", "true")
 
 
 def test_root_endpoint():

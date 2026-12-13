@@ -37,6 +37,7 @@ def live_servers():
     """Start isolated FastAPI + Vite dev servers for E2E verification."""
     env_backend = os.environ.copy()
     env_backend["CORS_ORIGINS"] = APP_URL
+    env_backend["NVIDIA_DEMO_MODE"] = "true"
 
     backend_proc = subprocess.Popen(
         [
